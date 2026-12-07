@@ -2,6 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { journey, sampleCamera, stage, updateChapterFromProgress, type CameraSample } from '@/animation/journey'
+import { CHAPTERS } from '@/data/chapters'
 import { clamp, damp, smoothstep } from '@/lib/math'
 import { useExperienceStore } from '@/store/experienceStore'
 
@@ -74,14 +75,16 @@ export function CameraRig() {
       perspective.updateProjectionMatrix()
     }
 
-    // The frame opens up and lifts exposure as we fall toward the core.
-    const finale = smoothstep(0.78, 1, journey.progress)
-    gl.toneMappingExposure = 1.02 + finale * 0.28 - (1 - stage.earthLight) * 0.16
+    // The frame lifts exposure as we fall toward the core, then settles back
+    // down so the deep field keeps its blacks.
+    const finale = smoothstep(0.30, 0.39, journey.progress) * (1 - smoothstep(0.40, 0.46, journey.progress))
+    gl.toneMappingExposure =
+      1.02 + finale * 0.28 + stage.supernovaOpacity * 0.06 - (1 - stage.earthLight) * 0.16
 
     const chapter = updateChapterFromProgress(journey.progress)
     if (chapter !== lastChapter.current) {
       lastChapter.current = chapter
-      setChapter(clamp(chapter, 0, 3))
+      setChapter(clamp(chapter, 0, CHAPTERS.length - 1))
     }
   })
 

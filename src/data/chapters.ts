@@ -1,4 +1,12 @@
-export type ChapterId = 'awakening' | 'neighbourhood' | 'milky-way' | 'beyond'
+export type ChapterId =
+  | 'awakening'
+  | 'neighbourhood'
+  | 'milky-way'
+  | 'deep-space'
+  | 'nebula'
+  | 'stellar-life'
+  | 'supernova'
+  | 'beyond'
 
 export interface ChapterMetric {
   label: string
@@ -66,6 +74,70 @@ export const CHAPTERS: Chapter[] = [
       { label: 'AGE', value: '13.6 B YR' },
     ],
     heightVh: 300,
+  },
+  {
+    id: 'deep-space',
+    number: '04',
+    title: 'ENTER THE DEEP UNIVERSE',
+    shortTitle: 'DEEP UNIVERSE',
+    eyebrow: 'INTERGALACTIC VOID — SURVEY 04',
+    headline: ['SPACE HAS NO', 'END IN SIGHT.'],
+    support:
+      'What lies beyond our cosmic neighbourhood is beyond ordinary imagination.',
+    metrics: [
+      { label: 'DISTANCE FROM EARTH', value: '2.5M LY' },
+      { label: 'DEEPEST SURVEY', value: '13.6B LY' },
+      { label: 'GALAXIES IN FRAME', value: '10,000+' },
+    ],
+    heightVh: 320,
+  },
+  {
+    id: 'nebula',
+    number: '05',
+    title: 'NEBULA EXPLORATION',
+    shortTitle: 'NEBULA',
+    eyebrow: 'MOLECULAR CLOUD — STAR-FORMING REGION',
+    headline: ['WHERE STARS', 'ARE BORN.'],
+    support:
+      'Cold gas, dark dust and gravity: the raw material of every star that has ever burned.',
+    metrics: [
+      { label: 'CLOUD DIAMETER', value: '100 LY' },
+      { label: 'TEMPERATURE', value: '10–20 K' },
+      { label: 'MASS', value: '1,000 M☉' },
+    ],
+    heightVh: 340,
+  },
+  {
+    id: 'stellar-life',
+    number: '06',
+    title: 'THE LIFE OF A STAR',
+    shortTitle: 'STELLAR LIFE',
+    eyebrow: 'STELLAR EVOLUTION — 5 STAGES',
+    headline: ['EVERY STAR', 'HAS A STORY.'],
+    support:
+      'From a collapsing cloud to the last of its fuel — a star is a balance between gravity and light.',
+    metrics: [
+      { label: 'MASS RANGE', value: '0.08–100 M☉' },
+      { label: 'FUSION', value: 'H → He' },
+      { label: 'LIFESPAN', value: '10M–10T YR' },
+    ],
+    heightVh: 380,
+  },
+  {
+    id: 'supernova',
+    number: '07',
+    title: 'SUPERNOVA',
+    shortTitle: 'SUPERNOVA',
+    eyebrow: 'CORE-COLLAPSE — FINAL TRANSMISSION',
+    headline: ['EVEN STARS', 'HAVE AN END.'],
+    support:
+      'For the most massive stars the last second is the brightest — and the seed of everything that follows.',
+    metrics: [
+      { label: 'PROGENITOR', value: '> 8 M☉' },
+      { label: 'ENERGY', value: '10⁴⁴ J' },
+      { label: 'REMNANT', value: 'NEUTRON STAR / BH' },
+    ],
+    heightVh: 360,
   },
   {
     id: 'beyond',

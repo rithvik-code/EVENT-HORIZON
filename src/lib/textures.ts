@@ -112,11 +112,15 @@ export function createPlanetSurface(spec: PlanetTextureSpec, size = 384): THREE.
   return finish(canvas, true)
 }
 
-/** Boiling photosphere for the sun. */
-export function createSunSurface(size = 512, seed = 42): THREE.CanvasTexture {
+/** Boiling photosphere for the sun and for every star staged in the deep field. */
+export function createSunSurface(
+  size = 512,
+  seed = 42,
+  paletteHex: string[] = ['#FF5A1F', '#FF9B3D', '#FFD27A', '#FFF6DC'],
+): THREE.CanvasTexture {
   const [canvas, ctx] = createCanvas(size)
   const noise = makeNoise2D(seed)
-  const palette = ['#FF5A1F', '#FF9B3D', '#FFD27A', '#FFF6DC'].map(hexToRgb)
+  const palette = paletteHex.map(hexToRgb)
   const image = ctx.createImageData(size, size)
 
   for (let y = 0; y < size; y += 1) {
@@ -184,6 +188,82 @@ export function createNebulaTexture(size = 256, seed = 7): THREE.CanvasTexture {
   texture.colorSpace = THREE.SRGBColorSpace
   texture.needsUpdate = true
   return texture
+}
+
+export type GalaxyTextureKind = 'spiral' | 'barred' | 'elliptical' | 'irregular'
+
+/**
+ * Distant galaxy sprite painted from a seeded point distribution. Spiral and
+ * barred galaxies get arms, ellipticals get a smooth bulge, irregulars get
+ * clumps. Rendered additively so the black of space stays black.
+ */
+export function createGalaxyTexture(
+  size = 256,
+  kind: GalaxyTextureKind = 'spiral',
+  seed = 5,
+): THREE.CanvasTexture {
+  const [canvas, ctx] = createCanvas(size)
+  const rand = mulberry32(seed)
+  const center = size / 2
+  const radius = size * 0.46
+
+  const core = ctx.createRadialGradient(center, center, 0, center, center, size * 0.3)
+  core.addColorStop(0, 'rgba(255,250,238,0.95)')
+  core.addColorStop(0.35, 'rgba(255,232,206,0.42)')
+  core.addColorStop(1, 'rgba(255,220,190,0)')
+  ctx.fillStyle = core
+  ctx.fillRect(0, 0, size, size)
+
+  ctx.globalCompositeOperation = 'lighter'
+
+  if (kind === 'barred') {
+    const bar = ctx.createLinearGradient(center - radius * 0.62, center, center + radius * 0.62, center)
+    bar.addColorStop(0, 'rgba(255,240,220,0)')
+    bar.addColorStop(0.5, 'rgba(255,244,226,0.5)')
+    bar.addColorStop(1, 'rgba(255,240,220,0)')
+    ctx.fillStyle = bar
+    ctx.fillRect(center - radius * 0.7, center - size * 0.035, radius * 1.4, size * 0.07)
+  }
+
+  const arms = kind === 'barred' ? 2 : 4
+  const twist = kind === 'barred' ? 4.0 : 4.8
+  const spread = 0.3
+  const count = kind === 'elliptical' ? 2600 : 3600
+
+  for (let i = 0; i < count; i += 1) {
+    let x = center
+    let y = center
+
+    if (kind === 'elliptical') {
+      const r = Math.pow(rand(), 0.55) * radius
+      const angle = rand() * Math.PI * 2
+      x = center + Math.cos(angle) * r
+      y = center + Math.sin(angle) * r * 0.66
+    } else if (kind === 'irregular') {
+      const r = Math.pow(rand(), 0.72) * radius * 0.85
+      const angle = rand() * Math.PI * 2
+      x = center + Math.cos(angle) * r + (rand() - 0.5) * size * 0.07
+      y = center + Math.sin(angle) * r * 0.78
+    } else {
+      const arm = Math.floor(rand() * arms)
+      const t = Math.pow(rand(), 0.62)
+      const r = t * radius
+      const angle = (arm / arms) * Math.PI * 2 + t * twist + (rand() - 0.5) * spread
+      x = center + Math.cos(angle) * r
+      y = center + Math.sin(angle) * r * 0.72
+    }
+
+    const edge = Math.min(1, Math.hypot(x - center, y - center) / radius)
+    const alpha = 0.04 + (1 - edge) * 0.22 + rand() * 0.26
+    const dotSize = 0.4 + Math.pow(rand(), 3) * 1.5
+    ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`
+    ctx.beginPath()
+    ctx.arc(x, y, dotSize, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  ctx.globalCompositeOperation = 'source-over'
+  return finish(canvas)
 }
 
 export function disposeTexture(texture: THREE.Texture | null | undefined): void {

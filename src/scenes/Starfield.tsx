@@ -192,6 +192,9 @@ export function Starfield() {
       material.uniforms.uPixelRatio.value = Math.min(pixelRatio, 2)
     })
     if (groupRef.current) {
+      // The shells follow the camera: stars read as infinitely distant, and the
+      // field stays around the viewer all the way into the deep universe.
+      groupRef.current.position.copy(state.camera.position)
       groupRef.current.rotation.y = journey.progress * 0.18
       groupRef.current.rotation.x = journey.progress * 0.06
     }

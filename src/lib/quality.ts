@@ -13,6 +13,13 @@ export interface QualityPreset {
   chromatic: boolean
   anisotropy: number
   twinkle: boolean
+  deepStars: number
+  deepGalaxies: number
+  nebulaClouds: number
+  nebulaParticles: number
+  clusterStars: number
+  supernovaParticles: number
+  stellarSegments: number
 }
 
 export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
@@ -29,6 +36,13 @@ export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
     chromatic: false,
     anisotropy: 2,
     twinkle: false,
+    deepStars: 2600,
+    deepGalaxies: 14,
+    nebulaClouds: 4,
+    nebulaParticles: 2200,
+    clusterStars: 600,
+    supernovaParticles: 1800,
+    stellarSegments: 32,
   },
   medium: {
     label: 'MEDIUM',
@@ -43,6 +57,13 @@ export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
     chromatic: false,
     anisotropy: 4,
     twinkle: true,
+    deepStars: 6500,
+    deepGalaxies: 26,
+    nebulaClouds: 8,
+    nebulaParticles: 6000,
+    clusterStars: 1500,
+    supernovaParticles: 4800,
+    stellarSegments: 48,
   },
   high: {
     label: 'HIGH',
@@ -57,6 +78,13 @@ export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
     chromatic: true,
     anisotropy: 8,
     twinkle: true,
+    deepStars: 13000,
+    deepGalaxies: 40,
+    nebulaClouds: 12,
+    nebulaParticles: 13000,
+    clusterStars: 2800,
+    supernovaParticles: 9000,
+    stellarSegments: 64,
   },
 }
 
