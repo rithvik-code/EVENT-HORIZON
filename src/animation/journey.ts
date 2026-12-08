@@ -59,8 +59,8 @@ export const CAMERA_KEYS: CameraKey[] = [
   { t: 0.95, position: [-6, 58, -5270], look: [-120, 40, -5560], fov: 56, roll: 0.006 },
   { t: 0.9664, position: [-10, 58, -5290], look: [-120, 40, -5560], fov: 56, roll: 0 },
   // EPILOGUE — PULL BACK INTO THE REMNANT FIELD
-  { t: 0.98, position: [30, 100, -5430], look: [-120, 40, -5560], fov: 58, roll: -0.006 },
-  { t: 1.0, position: [90, 150, -5700], look: [-120, 30, -5560], fov: 58, roll: 0 },
+  { t: 0.98, position: [40, 108, -5330], look: [-120, 40, -5560], fov: 58, roll: -0.006 },
+  { t: 1.0, position: [130, 175, -5400], look: [-120, 30, -5560], fov: 58, roll: 0 },
 ]
 
 export interface CameraSample {

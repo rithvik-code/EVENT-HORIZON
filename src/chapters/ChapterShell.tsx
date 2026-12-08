@@ -31,8 +31,18 @@ export function ChapterShell({ chapter, children, mode = 'scrub', className = ''
       const items = gsap.utils.toArray<HTMLElement>('[data-reveal]', section)
       if (items.length === 0) return
 
+      // Headlines marked "mask" are revealed by wiping a clip-path instead of
+      // fading, for the nebula chapter.
+      const maskItems = items.filter((item) => item.dataset.reveal === 'mask')
+      const plainItems = items.filter((item) => item.dataset.reveal !== 'mask')
+
       if (reducedMotion) {
-        gsap.set(items, { opacity: 1, y: 0, clearProps: 'transform' })
+        gsap.set(items, {
+          opacity: 1,
+          y: 0,
+          clipPath: 'inset(0 0 0% 0)',
+          clearProps: 'transform',
+        })
         return
       }
 
@@ -88,12 +98,31 @@ export function ChapterShell({ chapter, children, mode = 'scrub', className = ''
         },
       })
 
-      timeline
-        .fromTo(
-          items,
+      if (plainItems.length > 0) {
+        timeline.fromTo(
+          plainItems,
           { opacity: 0, y: 48 },
           { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' },
+          0,
         )
+      }
+
+      if (maskItems.length > 0) {
+        timeline.fromTo(
+          maskItems,
+          { clipPath: 'inset(0 0 100% 0)', opacity: 1, y: 30 },
+          {
+            clipPath: 'inset(0 0 0% 0)',
+            y: 0,
+            duration: 0.62,
+            stagger: 0.08,
+            ease: 'power3.out',
+          },
+          0.04,
+        )
+      }
+
+      timeline
         .to({}, { duration: 1.05 })
         .to(items, {
           opacity: 0,

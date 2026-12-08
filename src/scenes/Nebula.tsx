@@ -39,9 +39,9 @@ function buildClouds(count: number): Cloud[] {
         cy + (rand() - 0.5) * radius * 0.9,
         cz + Math.sin(angle) * distance * depthSpread - radius * 0.35,
       ],
-      scale: 240 + Math.pow(rand(), 1.7) * 900,
+      scale: 320 + Math.pow(rand(), 1.7) * 1150,
       color: NEBULA_CLOUD_COLORS[Math.floor(rand() * NEBULA_CLOUD_COLORS.length)],
-      opacity: 0.16 + rand() * 0.3,
+      opacity: 0.34 + rand() * 0.46,
       seed: rand(),
     })
   }

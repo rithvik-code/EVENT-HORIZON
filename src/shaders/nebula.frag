@@ -24,10 +24,10 @@ void main() {
 
   vec2 centered = uv - 0.5;
   float radial = smoothstep(0.52, 0.05, length(centered));
-  float alpha = density * radial * uOpacity * vOpacity;
+  float alpha = density * radial * uOpacity * vOpacity * 1.7;
   if (alpha < 0.003) discard;
 
   vec3 coreColor = vec3(1.0, 0.93, 0.85);
   vec3 color = mix(vColor, coreColor, pow(base.a, 3.0) * 0.45);
-  gl_FragColor = vec4(color * (0.62 + density * 1.25), alpha);
+  gl_FragColor = vec4(color * (0.7 + density * 1.5), alpha);
 }

@@ -1412,3 +1412,229 @@ html.has-custom-cursor * {
     transform: translateY(16px);
   }
 }
+/* ------------------------------------------------------- build 02: deep field */
+
+.annotation {
+  display: grid;
+  gap: 0.22rem;
+  padding: 0.35rem 0.55rem;
+  border-left: 1px solid rgba(85, 214, 255, 0.45);
+  background: linear-gradient(90deg, rgba(5, 6, 13, 0.55), rgba(5, 6, 13, 0));
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.annotation__name {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.24em;
+  color: var(--ink);
+}
+
+.annotation__meta {
+  font-family: var(--font-mono);
+  font-size: 0.44rem;
+  letter-spacing: 0.18em;
+  color: var(--cyan);
+  opacity: 0.78;
+}
+
+/* ------------------------------------------------ build 02: stellar stages */
+
+.stage-panel {
+  width: 100%;
+  max-width: 22rem;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.stage-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  gap: 0.34rem;
+}
+
+.stage-panel__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(146, 151, 168, 0.5);
+  transition: color 0.45s ease;
+}
+
+.stage-panel__item[data-passed='true'] {
+  color: rgba(243, 240, 233, 0.55);
+}
+
+.stage-panel__item[data-active='true'] {
+  color: var(--ink);
+}
+
+.stage-panel__num {
+  color: var(--cyan);
+  opacity: 0.85;
+}
+
+.stage-panel__bar {
+  display: block;
+  width: clamp(0.5rem, 2vw, 1.4rem);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.stage-panel__card {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid rgba(85, 214, 255, 0.35);
+}
+
+.stage-panel__title {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.22em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+.stage-panel__body {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: rgba(243, 240, 233, 0.78);
+}
+
+.stage-panel__facts,
+.stage-panel__endings {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.stage-panel__endings {
+  margin-top: 0.35rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.stage-panel__fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.46rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stage-panel__fact b {
+  color: var(--ink);
+  font-weight: 400;
+  text-align: right;
+}
+
+.stage-caption {
+  display: none;
+}
+
+/* ------------------------------------------------ build 02: supernova phases */
+
+.phase-readout {
+  width: 100%;
+  max-width: 22rem;
+  display: grid;
+  gap: 0.45rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.phase-readout__label {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.phase-readout__detail {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.phase-readout__track {
+  display: flex;
+  gap: 2px;
+  margin-top: 0.15rem;
+}
+
+.phase-readout__seg {
+  flex: 1;
+  height: 2px;
+  background: rgba(243, 240, 233, 0.14);
+  transition: background 0.4s ease;
+}
+
+.phase-readout__seg[data-on='true'] {
+  background: var(--cyan);
+}
+
+.chapter--supernova .chapter__sticky::before {
+  background:
+    linear-gradient(to top, rgba(5, 6, 13, 0.88), rgba(5, 6, 13, 0.28) 42%, rgba(5, 6, 13, 0) 70%),
+    radial-gradient(90% 70% at 0% 100%, rgba(5, 6, 13, 0.62), transparent 70%);
+}
+
+.nav-overlay__list {
+  max-height: min(64vh, 100%);
+  overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+  .stage-caption {
+    display: block;
+    margin-top: 1rem;
+    max-width: 34ch;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  .stage-caption span {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--muted);
+  }
+
+  .annotation__meta {
+    display: none;
+  }
+
+  .annotation {
+    padding: 0.28rem 0.45rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .annotation {
+    display: none;
+  }
+}

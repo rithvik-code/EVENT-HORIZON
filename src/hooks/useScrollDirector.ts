@@ -75,17 +75,27 @@ export function useScrollDirector(enabled: boolean): void {
       })
 
       timeline
-        // The opening: light leaks back into the world.
+        // 01 — the opening: light leaks back into the world.
         .to(stage, { earthLight: 1, duration: 0.16, ease: 'power2.out' }, 0.01)
-        // The galaxy stays dark until we leave the neighbourhood, then blooms
-        // into view as the camera pulls out of the disc.
-        .to(stage, { galaxyOpacity: 0, duration: 0.24 }, 0.36)
-        .to(stage, { galaxyOpacity: 0.4, duration: 0.08 }, 0.6)
-        .to(stage, { galaxyOpacity: 1, duration: 0.1 }, 0.68)
-        .to(stage, { coreGlow: 1, duration: 0.16 }, 0.7)
-        .to(stage, { solarOpacity: 0, duration: 0.14 }, 0.67)
-        .to(stage, { singularity: 1, duration: 0.11 }, 0.86)
-        .to(stage, { earthLight: 0.78, duration: 0.2 }, 0.62)
+        .to(stage, { earthLight: 0.78, duration: 0.06 }, 0.11)
+        // 02 → 03 — the solar system closes behind us and the galaxy blooms.
+        .to(stage, { solarOpacity: 0, duration: 0.06 }, 0.255)
+        .to(stage, { galaxyOpacity: 0.4, duration: 0.05 }, 0.255)
+        .to(stage, { galaxyOpacity: 1, duration: 0.07 }, 0.305)
+        .to(stage, { coreGlow: 1, duration: 0.06 }, 0.31)
+        // 03 → 04 — the core swallows the camera, then the deep field opens.
+        .to(stage, { singularity: 1, duration: 0.03 }, 0.345)
+        .to(stage, { singularity: 0, duration: 0.015 }, 0.383)
+        .to(stage, { deepOpacity: 1, duration: 0.07 }, 0.39)
+        // 05 — the nebula resolves ahead of the camera and then falls behind.
+        .to(stage, { nebulaOpacity: 1, duration: 0.06 }, 0.5)
+        .to(stage, { nebulaOpacity: 0.35, duration: 0.05 }, 0.66)
+        // 06 — five stellar stages along the corridor.
+        .to(stage, { stellarOpacity: 1, duration: 0.03 }, 0.668)
+        .to(stage, { stellarOpacity: 0.5, duration: 0.04 }, 0.9)
+        // 07 — the star takes over, then leaves its remnant behind.
+        .to(stage, { supernovaOpacity: 1, duration: 0.02 }, 0.8)
+        .to(stage, { remnantOpacity: 1, duration: 0.05 }, 0.935)
         .to({}, { duration: 1 }, 0)
 
       // Timed reveal for the opening starfield (not scroll-substituting: it is

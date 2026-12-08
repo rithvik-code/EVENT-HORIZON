@@ -15,7 +15,7 @@ void main() {
   uv = mat2(cosA, -sinA, sinA, cosA) * uv + 0.5;
 
   vec4 tex = texture2D(uMap, uv);
-  float nearFade = smoothstep(140.0, 760.0, vDepth);
+  float nearFade = smoothstep(600.0, 1600.0, vDepth);
   float alpha = tex.a * uOpacity * vOpacity * nearFade;
   if (alpha < 0.003) discard;
 

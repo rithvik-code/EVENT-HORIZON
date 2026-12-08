@@ -225,10 +225,18 @@ export function createGalaxyTexture(
     ctx.fillRect(center - radius * 0.7, center - size * 0.035, radius * 1.4, size * 0.07)
   }
 
+  // Soft halo behind the arms so the galaxy reads as light, not as dots.
+  const halo = ctx.createRadialGradient(center, center, 0, center, center, radius)
+  halo.addColorStop(0, 'rgba(214,222,255,0.20)')
+  halo.addColorStop(0.45, 'rgba(160,170,255,0.09)')
+  halo.addColorStop(1, 'rgba(120,130,255,0)')
+  ctx.fillStyle = halo
+  ctx.fillRect(0, 0, size, size)
+
   const arms = kind === 'barred' ? 2 : 4
   const twist = kind === 'barred' ? 4.0 : 4.8
   const spread = 0.3
-  const count = kind === 'elliptical' ? 2600 : 3600
+  const count = kind === 'elliptical' ? 9000 : 11000
 
   for (let i = 0; i < count; i += 1) {
     let x = center
@@ -254,8 +262,8 @@ export function createGalaxyTexture(
     }
 
     const edge = Math.min(1, Math.hypot(x - center, y - center) / radius)
-    const alpha = 0.04 + (1 - edge) * 0.22 + rand() * 0.26
-    const dotSize = 0.4 + Math.pow(rand(), 3) * 1.5
+    const alpha = 0.05 + (1 - edge) * 0.18 + rand() * 0.2
+    const dotSize = 0.22 + Math.pow(rand(), 3) * 0.7
     ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`
     ctx.beginPath()
     ctx.arc(x, y, dotSize, 0, Math.PI * 2)
@@ -263,7 +271,12 @@ export function createGalaxyTexture(
   }
 
   ctx.globalCompositeOperation = 'source-over'
-  return finish(canvas)
+
+  // One cheap blur pass turns the point cloud into continuous starlight.
+  const [softCanvas, softCtx] = createCanvas(size)
+  softCtx.filter = 'blur(1.1px)'
+  softCtx.drawImage(canvas, 0, 0)
+  return finish(softCanvas)
 }
 
 export function disposeTexture(texture: THREE.Texture | null | undefined): void {

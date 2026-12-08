@@ -1,10 +1,10 @@
-import { CHAPTERS } from '@/data/chapters'
+import { CHAPTER_BY_ID } from '@/data/chapters'
 import { BEYOND_COPY } from '@/data/galaxy'
 import { SITE } from '@/data/site'
 import { scrollToTop } from '@/hooks/useScrollDirector'
 import { ChapterShell } from './ChapterShell'
 
-const chapter = CHAPTERS[3]
+const chapter = CHAPTER_BY_ID.get('beyond')!
 
 export function Outro() {
   return (

@@ -8,7 +8,11 @@ import { PlanetInfoPanel } from '@/components/PlanetInfoPanel'
 import { ScrollRail } from '@/components/ScrollRail'
 import { SiteHeader } from '@/components/SiteHeader'
 import { ViewportFrame } from '@/components/ViewportFrame'
+import { ChapterFive } from '@/chapters/ChapterFive'
+import { ChapterFour } from '@/chapters/ChapterFour'
 import { ChapterOne } from '@/chapters/ChapterOne'
+import { ChapterSeven } from '@/chapters/ChapterSeven'
+import { ChapterSix } from '@/chapters/ChapterSix'
 import { ChapterThree } from '@/chapters/ChapterThree'
 import { ChapterTwo } from '@/chapters/ChapterTwo'
 import { Outro } from '@/chapters/Outro'
@@ -87,6 +91,10 @@ export default function App() {
             <ChapterOne />
             <ChapterTwo />
             <ChapterThree />
+            <ChapterFour />
+            <ChapterFive />
+            <ChapterSix />
+            <ChapterSeven />
             <Outro />
           </main>
 
